@@ -10,8 +10,8 @@ Prerequisites
 Installation
 ============
 0. Make sure you are in your HOME directory: `cd ~`
-1. Clone the repository: `git clone https://github.com/cmd430/stash.red.git`  
-2. Change into the stash.red directory: `cd stash.red`
+1. Clone the repository: `git clone https://github.com/cmd430/stash.red.git your_domain.tld`  
+2. Change into the directory: `cd your_domain.tld`
 3. Install dependencies: `npm install --only=prod`
 4. Edit the port from `80` to any other free port in `config.js` 
   *A good port to use is port `3000`  
@@ -19,15 +19,15 @@ Installation
   ***Optional:** Edit any other settings in `config.js` to suit your needs
 5. Change into Nginx sites-available: `cd /etc/nginx/sites-available`
 6. Create the following new files
-   1. `stash.red`
-   2. `image.stash.red`
-   3. `video.stash.red`
-   4. `audio.stash.red`
-   5. `download.stash.red`
+   1. `your_domain.tld`
+   2. `image.your_domain.tld`
+   3. `video.your_domain.tld`
+   4. `audio.your_domain.tld`
+   5. `download.your_domain.tld`
 7. Put the following into them  
   *make sure to substitute the correct port number and domain
 
-> stash.red
+> your_domain.tld
 ```nginx
 server {
   server_name your_domain.tld;
@@ -44,7 +44,7 @@ server {
   client_max_body_size 500M;
 }
 ```
-> image.stash.red
+> image.your_domain.tld
 ```nginx
 server {
   server_name image.your_domain.tld;
@@ -59,7 +59,7 @@ server {
   }
 }
 ```
-> video.stash.red
+> video.your_domain.tld
 ```nginx
 server {
   server_name video.your_domain.tld;
@@ -74,7 +74,7 @@ server {
   }
 }
 ```
-> audio.stash.red
+> audio.your_domain.tld
 ```nginx
 server {
   server_name audio.your_domain.tld;
@@ -89,7 +89,7 @@ server {
   }
 }
 ```
-> download.stash.red
+> download.your_domain.tld
 ```nginx
 server {
   server_name download.your_domain.tld;
@@ -107,11 +107,11 @@ server {
 7. Create Symlinks for the sites to enable them in Nginx
 ```bash
 cd ../sites-enabled
-sudo ln -s ../sites-available/stash.red .
-sudo ln -s ../sites-available/image.stash.red .
-sudo ln -s ../sites-available/video.stash.red .
-sudo ln -s ../sites-available/audio.stash.red .
-sudo ln -s ../sites-available/download.stash.red .
+sudo ln -s ../sites-available/your_domain.tld .
+sudo ln -s ../sites-available/image.your_domain.tld .
+sudo ln -s ../sites-available/video.your_domain.tld .
+sudo ln -s ../sites-available/audio.your_domain.tld .
+sudo ln -s ../sites-available/download.your_domain.tld .
 sudo rm default
 ```
 8. Run `sudo nginx -t` to make sure the configs are valid
@@ -120,5 +120,5 @@ sudo rm default
    *when it asks if you'd like to automatically redirect HTTP traffic to HTTPS traffic make sure to select this option
 
 9. If Nginx is running Reload Nginx: `sudo nginx -s reload` or you can use `sudo service nginx start` if it is not running
-10. If everything is correct you can now change back to the stash.red install: `cd ~/stash.red`
+10. If everything is correct you can now change back to the install directory: `cd ~/your_domain.tld`
 11. you can now start the server with `npm run server`
