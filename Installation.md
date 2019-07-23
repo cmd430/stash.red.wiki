@@ -24,7 +24,6 @@ Installation
    3. `video.stash.red`
    4. `audio.stash.red`
    5. `download.stash.red`
-   6. `cors.stash.red`
 7. Put the following into them  
   *make sure to substitute the correct port number and domain
 
@@ -105,21 +104,6 @@ server {
   }
 }
 ```
-> cors.stash.red
-```nginx
-server {
-  server_name cors.your_domain.tld;
-  location / {
-    proxy_pass http://localhost:3000;
-    proxy_http_version 1.1;
-    proxy_set_header X-Forwarded-Proto https;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection 'upgrade';
-    proxy_set_header Host $host;
-    proxy_cache_bypass $http_upgrade;
-  }
-}
-```
 7. Create Symlinks for the sites to enable them in Nginx
 ```bash
 cd ../sites-enabled
@@ -128,7 +112,6 @@ sudo ln -s ../sites-available/image.stash.red .
 sudo ln -s ../sites-available/video.stash.red .
 sudo ln -s ../sites-available/audio.stash.red .
 sudo ln -s ../sites-available/download.stash.red .
-sudo ln -s ../sites-available/cors.stash.red .
 sudo rm default
 ```
 8. Run `sudo nginx -t` to make sure the configs are valid
