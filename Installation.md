@@ -1,7 +1,7 @@
 Prerequisites
 ============
 - Linux or other *Nix Like operating system i.e. [Debain 9](https://www.debian.org/distrib/netinst)
-- A valid domain name (you can perchase one from [Namecheap](https://www.debian.org/distrib/netinst) or any other reseller)
+- A valid domain name (you can perchase one from [Namecheap](https://www.namecheap.com/) or any other reseller)
 - [Nginx (version `1.10.0+`)](https://nginx.org/en/download.html)
   - **Optional:** if you want to use SSL/HTTPS [certbot](https://certbot.eff.org/lets-encrypt/debianstretch-nginx)
 - [MongoDB (version `4.0+`)](https://www.mongodb.com/download-center/community)
