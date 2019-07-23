@@ -119,6 +119,6 @@ sudo rm default
 **Optional SSL/HTTPS** run certbot to generate ssl certificates `sudo certbot --nginx`  
    *when it asks if you'd like to automatically redirect HTTP traffic to HTTPS traffic make sure to select this option
 
-9. If Nginx is running Reload Nginx: `sudo nginx -s reload` or you can use `sudo service nginx start` if it is not running
+9. Start/Restart Nginx with `sudo service nginx restart`
 10. If everything is correct you can now change back to the install directory: `cd ~/your_domain.tld`
 11. you can now start the server with `npm run server`
